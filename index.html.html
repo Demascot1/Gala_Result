@@ -1,0 +1,290 @@
+<html>
+<head>
+	<title>DC/HI</title>
+</head>
+<html>
+<body>
+	<h1>OUTCOME OF THE GALA</h1>
+</body>
+<html>
+<body>
+	<p>This page does not promote or support violence<p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outcome of the Gala</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    /* Animated background data bars */
+    .bg-bars {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      z-index: 0;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .bar {
+      width: 24px;
+      background: #38bdf8;
+      border-radius: 6px 6px 0 0;
+      animation: pulseBar 4s ease-in-out infinite alternate;
+    }
+
+    .bar:nth-child(1) { height: 40%; animation-delay: 0.2s; }
+    .bar:nth-child(2) { height: 75%; animation-delay: 0.6s; background: #22c55e; }
+    .bar:nth-child(3) { height: 30%; animation-delay: 1.0s; }
+    .bar:nth-child(4) { height: 85%; animation-delay: 0.4s; background: #22c55e; }
+    .bar:nth-child(5) { height: 50%; animation-delay: 0.8s; }
+
+    /* Compact Main Card Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 20px 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    /* Header & Disclaimer */
+    h1 {
+      font-size: clamp(1.35rem, 5vw, 2rem);
+      letter-spacing: 1px;
+      color: #38bdf8;
+      margin-bottom: 8px;
+      animation: fadeDown 0.8s ease-out forwards;
+    }
+
+    .disclaimer {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      animation: fadeDown 0.8s ease-out 0.2s backwards;
+    }
+
+    /* Side-by-Side Scoreboard Even on Mobile */
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 8px;
+      margin: 15px 0;
+      animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s backwards;
+    }
+
+    .team-card {
+      flex: 1;
+      background: #0f172a;
+      padding: 14px 8px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .winner {
+      border-color: #22c55e;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.2);
+    }
+
+    .runner-up {
+      border-color: #f59e0b;
+    }
+
+    .team-name {
+      font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .score {
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .winner .score { color: #22c55e; }
+    .runner-up .score { color: #f59e0b; }
+
+    .tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fbbf24;
+      animation: bounce 1.5s infinite;
+    }
+
+    .vs {
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    /* Narrative Lines */
+    .statement-box {
+      margin-top: 16px;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 14px;
+      border-radius: 10px;
+      border-left: 3px solid #38bdf8;
+    }
+
+    .line-one {
+      font-size: clamp(0.9rem, 3.6vw, 1.05rem);
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      animation: slideRight 0.8s ease-out 0.9s backwards;
+    }
+
+    .line-two {
+      font-size: clamp(0.82rem, 3.3vw, 0.98rem);
+      color: #cbd5e1;
+      line-height: 1.45;
+      animation: slideRight 0.8s ease-out 1.3s backwards;
+    }
+
+    .highlight {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes pulseBar {
+      from { transform: scaleY(0.7); }
+      to { transform: scaleY(1.1); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Statistics Bars Background -->
+  <div class="bg-bars">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1>OUTCOME OF THE GALA</h1>
+    <p class="disclaimer">This page does not promote or support violence</p>
+
+    <!-- Result Display -->
+    <div class="scoreboard">
+      <div class="team-card winner">
+        <div class="team-name">Health Information</div>
+        <div class="score" id="hi-score">0</div>
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="team-card runner-up">
+        <div class="team-name">Disease Control</div>
+        <div class="score" id="dc-score">0</div>
+        <div class="tag">(Waakyi gu ho)</div>
+      </div>
+    </div>
+
+    <!-- Separate Lines for Statements -->
+    <div class="statement-box">
+      <p class="line-one">
+        When we say we are the ones who analyze statistics, we mean it.
+      </p>
+      <p class="line-two">
+        From <span class="highlight">2</span> down to <span class="highlight">5:2</span> shows how statistically vigilant we can be to analyze the variable properties of the elements of the study.
+      </p>
+    </div>
+  </div>
+
+  <!-- Score Counter Animation Script -->
+  <script>
+    function animateScore(elementId, target, duration) {
+      const el = document.getElementById(elementId);
+      let start = 0;
+      const stepTime = Math.floor(duration / target);
+      const timer = setInterval(() => {
+        start += 1;
+        el.textContent = start;
+        if (start >= target) {
+          clearInterval(timer);
+        }
+      }, stepTime);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        animateScore('hi-score', 5, 800);
+        animateScore('dc-score', 2, 800);
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>
+</html>
